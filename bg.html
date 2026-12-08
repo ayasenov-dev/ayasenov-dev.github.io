@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Александър Ясенов — Android разработчик</title>
+<meta name="description" content="Александър Ясенов — независим разработчик на Android приложения и телеком инженер от Пловдив, България.">
+<meta name="author" content="Александър Ясенов">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://ayasenov-dev.github.io/bg.html">
+<link rel="alternate" hreflang="en" href="https://ayasenov-dev.github.io/">
+<link rel="alternate" hreflang="bg" href="https://ayasenov-dev.github.io/bg.html">
+<link rel="alternate" hreflang="x-default" href="https://ayasenov-dev.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ayasenov-dev.github.io/bg.html">
+<meta property="og:locale" content="bg_BG">
+<meta property="og:title" content="Александър Ясенов — Android разработчик">
+<meta property="og:description" content="Независим разработчик на Android приложения и телеком инженер от Пловдив, България.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1115'/%3E%3Ctext x='32' y='43' font-family='system-ui,sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='%233ddc84'%3EAY%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg:#0f1115; --card:#171a21; --text:#e6e8ee; --muted:#9aa3b2;
+    --accent:#3ddc84; --accent-ink:#0f1115; --line:#262b36;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg:#f6f7f9; --card:#ffffff; --text:#171a21; --muted:#566070;
+      --accent:#0b7a43; --accent-ink:#ffffff; --line:#dfe3ea;
+    }
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+  .wrap { max-width:760px; margin:0 auto; padding:48px 24px 56px; }
+
+  a { color:var(--accent); text-underline-offset:3px; }
+  a:hover { text-decoration-thickness:2px; }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:4px; }
+  .skip { position:absolute; left:-9999px; }
+  .skip:focus { left:16px; top:16px; background:var(--card); padding:8px 12px; border-radius:8px; z-index:10; }
+
+  /* Language switch */
+  .lang { display:flex; justify-content:flex-end; align-items:center; gap:8px; margin:0 0 18px; font-size:.88rem; color:var(--muted); }
+  .lang a { color:var(--muted); text-decoration:none; padding:2px 8px; border:1px solid transparent; border-radius:999px; }
+  .lang a:hover { color:var(--accent); }
+  .lang a[aria-current] { color:var(--text); border-color:var(--line); background:var(--card); font-weight:600; }
+
+  /* Header */
+  header h1 { font-size:clamp(1.8rem, 6vw, 2.4rem); line-height:1.15; margin:0 0 6px; letter-spacing:-0.02em; }
+  header .sub { margin:0; color:var(--muted); }
+  .tag { display:inline-block; margin-top:14px; padding:4px 12px; border:1px solid var(--accent); color:var(--accent); border-radius:999px; font-size:.85rem; }
+  .id { display:flex; align-items:center; gap:20px; }
+  .avatar { width:96px; height:128px; flex:none; border-radius:14px; border:2px solid var(--accent); object-fit:cover; pointer-events:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
+  .tag { margin-top:10px !important; }
+  .actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; }
+  .btn { display:inline-block; padding:9px 18px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--text); text-decoration:none; font-size:.95rem; font-weight:600; }
+  .btn:hover { border-color:var(--accent); }
+  .btn.primary { background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
+  .btn.primary:hover { filter:brightness(1.08); }
+
+  /* Section navigation */
+  nav { margin-top:28px; padding:10px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  nav ul { display:flex; flex-wrap:wrap; gap:6px 20px; margin:0; padding:0; list-style:none; }
+  nav a { color:var(--muted); text-decoration:none; font-size:.92rem; }
+  nav a:hover { color:var(--accent); }
+
+  /* Sections */
+  section { margin-top:40px; scroll-margin-top:16px; }
+  h2 { font-size:1.05rem; margin:0 0 14px; color:var(--accent); text-transform:uppercase; letter-spacing:.08em; }
+  section > p { margin:0 0 12px; }
+  .note { color:var(--muted); }
+
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px 22px; margin-bottom:12px; }
+  .card h3 { margin:0 0 6px; font-size:1.05rem; line-height:1.35; }
+  .card p { margin:0; color:var(--muted); }
+  .meta { color:var(--accent) !important; font-size:.85rem; margin:0 0 6px !important; }
+  .badge { display:inline-block; margin-left:8px; padding:2px 10px; border:1px solid var(--line); border-radius:999px; color:var(--muted); font-size:.75rem; font-weight:500; vertical-align:middle; white-space:nowrap; }
+
+  .skills { display:flex; flex-wrap:wrap; gap:8px; margin:0; padding:0; list-style:none; }
+  .skills li { background:var(--card); border:1px solid var(--line); border-radius:999px; padding:4px 12px; font-size:.88rem; }
+  ul.plain { margin:0; padding-left:18px; color:var(--muted); }
+  ul.plain li { margin-bottom:6px; }
+  ul.plain li:last-child { margin-bottom:0; }
+
+  footer { margin-top:56px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:.9rem; display:flex; gap:18px; flex-wrap:wrap; }
+
+  @media (max-width:480px) {
+    .wrap { padding:32px 18px 40px; }
+    .card { padding:16px 18px; }
+    .btn { flex:1 1 auto; text-align:center; }
+    .id { gap:14px; align-items:flex-start; }
+    .avatar { width:72px; height:96px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+  @media print {
+    :root { --bg:#fff; --card:#fff; --text:#000; --muted:#333; --accent:#000; --line:#bbb; }
+    nav, .actions, .skip, .lang { display:none; }
+    .wrap { max-width:none; padding:0; }
+    .card { break-inside:avoid; }
+    a { color:#000; text-decoration:none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Към съдържанието</a>
+<div class="wrap">
+  <header>
+    <div class="lang" role="navigation" aria-label="Език">
+      <a href="index.html" lang="en" hreflang="en">English</a>
+      <a href="bg.html" lang="bg" hreflang="bg" aria-current="true">Български</a>
+    </div>
+    <div class="id">
+      <img class="avatar" src="data:image/jpeg;base64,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" alt="Портрет на Александър Ясенов" width="96" height="128" draggable="false">
+      <div>
+        <h1>Александър Ясенов</h1>
+        <p class="sub">Независим разработчик на Android приложения · Пловдив, България</p>
+        <span class="tag">Разработчик в Google Play</span>
+      </div>
+    </div>
+    <div class="actions">
+      <a class="btn primary" href="mailto:aleksandar.yasenov.dev@pm.me">Пишете ми</a>
+      <a class="btn" href="https://github.com/ayasenov-dev" rel="me noopener">GitHub</a>
+    </div>
+    <nav aria-label="Раздели">
+      <ul>
+        <li><a href="#about">За мен</a></li>
+        <li><a href="#experience">Опит</a></li>
+        <li><a href="#skills">Умения</a></li>
+        <li><a href="#education">Образование</a></li>
+        <li><a href="#apps">Приложения</a></li>
+        <li><a href="#contact">Контакт</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+  <section id="about" aria-labelledby="h-about">
+    <h2 id="h-about">За мен</h2>
+    <p>Аз съм телекомуникационен инженер на терен с бакалавърска степен по информатика и над 20 години практически опит с компютри, хардуер и софтуер. През годините съм работил в областта на компютърните мрежи и системната администрация, видеонаблюдението, сервизната дейност и разработката на мобилни приложения.</p>
+    <p>Днес поддържам мобилни базови станции и радиорелейни линии, а в свободното си време създавам практични Android приложения: инструменти за работа на терен за телеком инженери и приложения с фокус върху поверителността, сигурността и простотата.</p>
+  </section>
+
+  <section id="experience" aria-labelledby="h-experience">
+    <h2 id="h-experience">Опит</h2>
+    <div class="card">
+      <p class="meta">2023 – досега</p>
+      <h3>Специалист, безжичен достъп (инженер на терен)</h3>
+      <p>Мобилен оператор, Пловдив. Поддръжка и отстраняване на повреди по мобилни базови станции и радиорелейни линии, работа със системи за управление на мрежата, експлоатация и поддръжка на захранващи системи и работа на височина.</p>
+    </div>
+    <div class="card">
+      <h3>Предишен опит</h3>
+      <ul class="plain">
+        <li>Компютърни мрежи и системна администрация</li>
+        <li>Системи за видеонаблюдение: монтаж и поддръжка</li>
+        <li>Сервизен техник за компютри и хардуер</li>
+        <li>Разработка на мобилни приложения: Android приложения, публикувани в Google Play от 2016 г.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="skills" aria-labelledby="h-skills">
+    <h2 id="h-skills">Умения</h2>
+    <ul class="skills">
+      <li>Android разработка (Java)</li>
+      <li>Радиоизмервания и drive test</li>
+      <li>Мобилни базови станции</li>
+      <li>Системи за управление на мрежата</li>
+      <li>Радиорелейни линии</li>
+      <li>MikroTik RouterOS</li>
+      <li>Компютърни мрежи</li>
+      <li>Системна администрация</li>
+      <li>Synology NAS и архивиране</li>
+      <li>Видеонаблюдение</li>
+      <li>Диагностика и ремонт на хардуер</li>
+    </ul>
+  </section>
+
+  <section id="education" aria-labelledby="h-education">
+    <h2 id="h-education">Образование и обучения</h2>
+    <div class="card">
+      <h3>Бакалавър по информатика</h3>
+      <p>Пловдивски университет „Паисий Хилендарски“</p>
+    </div>
+    <div class="card">
+      <h3>Сертификати и квалификации</h3>
+      <ul class="plain">
+        <li>MikroTik Certified Network Associate (MTCNA), 2023–2026 г.</li>
+        <li>MikroTik Certified Wireless Engineer (MTCWE), 2023–2026 г.</li>
+        <li>Електробезопасност, IV квалификационна група: до 1000 V и съобщителни линии и мрежи (валидна до 2028 г.)</li>
+        <li>Работа на височина и спасяване (от 2023 г., последно опреснена през 2026 г.)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Курсове</h3>
+      <ul class="plain">
+        <li>Обучение по експлоатация и поддръжка на вътрешни и външни телеком захранващи системи (2026 г.)</li>
+        <li>Курс OSCP, Offensive Security, завършен през 2020 г.</li>
+        <li>Курс CCNA, Cisco, завършен през 2020 г.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="apps" aria-labelledby="h-apps">
+    <h2 id="h-apps">Приложения в разработка</h2>
+    <p class="note">В момента разработвам три приложения. Имената и подробностите ще бъдат публикувани тук при излизането на всяко от тях.</p>
+    <div class="card">
+      <h3>Инструмент за телеком инженери на терен <span class="badge">В разработка</span></h3>
+      <p>Android приложение за ежедневната работа на терен.</p>
+    </div>
+    <div class="card">
+      <h3>Приложение за документи <span class="badge">В разработка</span></h3>
+      <p>Инструмент за подготовка на всекидневни документи.</p>
+    </div>
+    <div class="card">
+      <h3>Приложение за поверителност <span class="badge">В разработка</span></h3>
+      <p>Android приложение за опазване на личните данни.</p>
+    </div>
+  </section>
+
+  <section id="earlier-apps" aria-labelledby="h-earlier">
+    <h2 id="h-earlier">По-ранни приложения</h2>
+    <p class="note">Приложения, които публикувах в Google Play между 2016 и 2019 г. В момента не са налични в Google Play.</p>
+    <div class="card">
+      <p class="meta">2018 – 2019</p>
+      <h3>Справочни приложения с българско законодателство</h3>
+      <p>Приложения за четене на българското законодателство: <span lang="en">Bulgarian Laws</span>, Р.Б. Конституция, Р.Б. ТЗ, Р.Б. ЗЧРБ, Р.Б. ЗЧАВ, Р.Б. ЗЧСИ, Р.Б. ЗЧОД и Р.Б. ЗАП.</p>
+    </div>
+    <div class="card">
+      <p class="meta">2018</p>
+      <h3>Първа Помощ</h3>
+      <p>Справочно приложение за оказване на първа помощ.</p>
+    </div>
+    <div class="card">
+      <p class="meta">2016</p>
+      <h3>Gespotter</h3>
+      <p>Първото ми Android приложение.</p>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="h-contact">
+    <h2 id="h-contact">Контакт</h2>
+    <p>За поддръжка, въпроси или обратна връзка за моите приложения пишете на
+      <a href="mailto:aleksandar.yasenov.dev@pm.me">aleksandar.yasenov.dev@pm.me</a>.</p>
+  </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Александър Ясенов</span>
+    <a href="privacy.html" hreflang="en">Политика за поверителност (на английски)</a>
+  </footer>
+</div>
+</body>
+</html>
