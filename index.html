@@ -53,11 +53,8 @@
   .id { display:flex; align-items:center; gap:20px; }
   .avatar { width:96px; height:128px; flex:none; border-radius:14px; border:2px solid var(--accent); object-fit:cover; pointer-events:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
   .tag { margin-top:10px !important; }
-  .actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; }
-  .btn { display:inline-block; padding:9px 18px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--text); text-decoration:none; font-size:.95rem; font-weight:600; }
-  .btn:hover { border-color:var(--accent); }
-  .btn.primary { background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
-  .btn.primary:hover { filter:brightness(1.08); }
+  .motto { margin:22px 0 0; padding-left:14px; border-left:3px solid var(--accent); color:var(--text); font-style:italic; }
+  .motto code { font-family:ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace; font-style:normal; font-size:.9em; color:var(--accent); background:var(--card); border:1px solid var(--line); border-radius:6px; padding:1px 6px; }
 
   /* Section navigation */
   nav { margin-top:28px; padding:10px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
@@ -88,14 +85,13 @@
   @media (max-width:480px) {
     .wrap { padding:32px 18px 40px; }
     .card { padding:16px 18px; }
-    .btn { flex:1 1 auto; text-align:center; }
-    .id { gap:14px; align-items:flex-start; }
+      .id { gap:14px; align-items:flex-start; }
     .avatar { width:72px; height:96px; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
   @media print {
     :root { --bg:#fff; --card:#fff; --text:#000; --muted:#333; --accent:#000; --line:#bbb; }
-    nav, .actions, .skip, .lang { display:none; }
+    nav, .skip, .lang { display:none; }
     .wrap { max-width:none; padding:0; }
     .card { break-inside:avoid; }
     a { color:#000; text-decoration:none; }
@@ -118,10 +114,7 @@
         <span class="tag">Google Play Developer</span>
       </div>
     </div>
-    <div class="actions">
-      <a class="btn primary" href="mailto:aleksandar.yasenov.dev@pm.me">Email me</a>
-      <a class="btn" href="https://github.com/ayasenov-dev" rel="me noopener">GitHub</a>
-    </div>
+    <p class="motto">Building Android apps since <code>minifyEnabled</code> was still <code>runProguard</code>.</p>
     <nav aria-label="Sections">
       <ul>
         <li><a href="#about">About</a></li>
