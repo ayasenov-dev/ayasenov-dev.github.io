@@ -1,0 +1,119 @@
+@font-face{font-family:"Sofia Sans";src:url(fonts/sofia-sans-latin-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Sofia Sans";src:url(fonts/sofia-sans-cyrillic-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+2116}
+@font-face{font-family:"Sofia XC";src:url(fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Sofia XC";src:url(fonts/sofia-sans-extra-condensed-cyrillic-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+2116}
+
+/* Day: clear sky, freshly painted mast */
+:root{
+  color-scheme:light dark;
+  --sky:#a9cde2; --ink:#10263a; --soft:#2b465c;
+  --paint:#cf3317; --white:#fff; --beacon:#cf3317; --halo:transparent;
+  --steel:#4b6172; --ground:#27402f; --on-ground:#eef4ea; --helmet:#ffc629;
+  --mast:210px;
+}
+/* Night: same mast, obstruction light on */
+@media (prefers-color-scheme:dark){
+  :root{
+    --sky:#0f2036; --ink:#e9f0f6; --soft:#b0c2d2;
+    --paint:#d14a30; --white:#c3d0db; --beacon:#ff4a2e; --halo:rgba(255,74,46,.35);
+    --steel:#7f95a7; --ground:#0a1611; --on-ground:#d5e0d6;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--ground)}
+body{margin:0;background:var(--sky);color:var(--ink);font:400 1.1875rem/1.55 "Sofia Sans",system-ui,sans-serif}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{text-decoration-thickness:3px}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:16px;z-index:9;background:var(--ink);color:var(--sky);padding:10px 14px}
+
+.wrap{position:relative;max-width:1120px;margin:0 auto;padding:28px 32px 88px calc(var(--mast) + 48px)}
+
+/* Mast */
+.mast{position:absolute;left:0;top:0;bottom:0;width:var(--mast);pointer-events:none}
+.mast>svg:first-child{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.mast path{fill:none;stroke-width:2.5;stroke-linejoin:round}
+.mast .a{stroke:var(--paint)} .mast .b{stroke:var(--white)}
+.mast .leg{stroke-width:5}
+.mast .kit{fill:var(--white);stroke:var(--steel);stroke-width:2}
+.mast .rod{stroke:var(--steel);stroke-width:3}
+.mast .lamp{fill:var(--beacon)} .mast .halo{fill:var(--halo)}
+.climber{position:sticky;top:46vh;display:block;width:46px;height:74px;margin:330px auto 0}
+.climber .suit{stroke:var(--ink);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.climber .rope{stroke:var(--helmet);stroke-width:3;fill:none}
+.climber .hat{fill:var(--helmet);stroke:var(--ink);stroke-width:2}
+@media (prefers-color-scheme:dark) and (prefers-reduced-motion:no-preference){
+  .mast .halo{animation:beacon 3s ease-in-out infinite}
+  @keyframes beacon{50%{opacity:.15}}
+}
+
+/* Top of the page */
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px;font-size:1.0625rem}
+.bar ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:0;padding:0;list-style:none}
+.bar a{display:inline-block;padding:5px 0;text-decoration-color:transparent}
+.bar a:hover,.bar a[aria-current]{text-decoration-color:currentColor}
+.bar a[aria-current]{font-weight:700;text-decoration-thickness:3px}
+.lang{display:flex;gap:18px}
+h1,h2,h3{font-family:"Sofia XC","Sofia Sans",sans-serif;text-wrap:balance}
+h1{margin:72px 0 0 -.03em;font-size:clamp(4rem,14.5vw,10.5rem);font-weight:850;line-height:.82;letter-spacing:-.015em}
+html[lang=bg] h1{font-size:clamp(3.6rem,13vw,9.4rem)}
+.id{display:flex;gap:24px;align-items:flex-end;margin-top:40px}
+.avatar{flex:none;width:102px;height:136px;object-fit:cover;pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.id p{margin:0;max-width:30ch;font-size:1.5rem;line-height:1.25;font-weight:600}
+.id p+p{margin-top:6px;font-size:1.1875rem;font-weight:400}
+.motto{margin:36px 0 0;max-width:56ch;color:var(--soft)}
+.motto code{font:700 1em "Sofia Sans",sans-serif;color:var(--ink)}
+
+/* Sections */
+section{padding-top:104px;max-width:700px}
+h2{margin:0 0 24px;font-size:clamp(2.75rem,6vw,4rem);font-weight:800;line-height:.95}
+h3{margin:0;font-size:1.75rem;font-weight:700;line-height:1.1}
+section>p{margin:0 0 16px;max-width:64ch}
+.note{color:var(--soft)}
+.card{margin-top:32px}
+.card p{margin:6px 0 0;max-width:62ch}
+.card .meta{margin:0 0 2px;font-weight:700;font-variant-numeric:tabular-nums}
+ul.plain{margin:8px 0 0;padding:0;list-style:none;max-width:62ch}
+ul.plain li{padding-left:22px;position:relative;margin-top:6px}
+ul.plain li::before{content:"";position:absolute;left:0;top:.72em;width:12px;height:3px;background:currentColor}
+.skills{margin:0;padding:0;list-style:none;columns:2;column-gap:40px;font:600 1.75rem/1.12 "Sofia XC","Sofia Sans",sans-serif}
+.skills li{break-inside:avoid;padding:6px 0}
+.mail{display:inline-block;margin-top:8px;font:750 clamp(1.7rem,5.4vw,3.2rem)/1.05 "Sofia XC","Sofia Sans",sans-serif;text-underline-offset:.14em;overflow-wrap:anywhere}
+
+/* Ground */
+footer{background:var(--ground);color:var(--on-ground)}
+footer div{max-width:1120px;margin:0 auto;padding:28px 32px 40px calc(var(--mast) + 48px);display:flex;flex-wrap:wrap;gap:8px 28px}
+
+@media (max-width:760px){
+  :root{--mast:52px}
+  body{font-size:1.125rem}
+  .wrap{padding:20px 20px 64px calc(var(--mast) + 20px)}
+  footer div{padding:24px 20px 32px calc(var(--mast) + 20px)}
+  .bar{flex-direction:column-reverse}
+  .bar a{padding:6px 0}
+  .bar ul{gap:0 18px}
+  h1{margin-top:32px;font-size:min(20vw,7rem)}
+  html[lang=bg] h1{font-size:min(19.5vw,7rem)}
+  .id{gap:16px;margin-top:28px}
+  .avatar{width:78px;height:104px}
+  .id p{font-size:1.25rem}.id p+p{font-size:1.0625rem}
+  section{padding-top:76px}
+  .skills{columns:1;font-size:1.6rem}
+  .climber{width:32px;height:52px;margin-top:240px}
+  .mast path{stroke-width:1.75}.mast .leg{stroke-width:3}
+}
+/* Privacy page */
+.text{max-width:760px;margin:0 auto;padding:56px 24px 80px}
+.text h1{font-size:clamp(3rem,10vw,5.5rem);margin:32px 0 12px}
+.text h2{font-size:2rem;margin:44px 0 8px}
+.text p{max-width:66ch;margin:0 0 14px}
+.text .date{color:var(--soft)}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+  :root{--sky:#fff;--ink:#000;--soft:#333;--ground:#fff;--on-ground:#000}
+  .mast,.bar,.skip{display:none}
+  .wrap,footer div{padding-left:0;max-width:none}
+  h1{font-size:4rem;margin-top:0} section{padding-top:32px} .card{break-inside:avoid}
+}
